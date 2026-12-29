@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.2.2 (29 December 2026)
+
+- The note under the summary names the dates with no Razorpay or Danamojo data in the chosen period.
+
 ## 2.2.1 (29 December 2026)
 
 - Clearer note under the summary about whether the period is finished and the reports are up to date.
