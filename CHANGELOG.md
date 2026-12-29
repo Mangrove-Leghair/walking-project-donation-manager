@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.2.0 (29 December 2026)
+
+- Every list has search, filters, sorting and a running total: donors, donations, held back, left-out payments, tasks, Form 113 rows, receipts, bank, monthly donors, a donor's own gifts, history and access.
+- Long lists show 50 rows at a time (20 on phones), with "Show more".
+- Donations and receipts list the newest first.
+- Phones: tables are compact cards with the donor's name first, buttons in one row, and a slimmer report bar.
+- The header lines up with the page, amounts no longer run into the next column, and fields share one height.
+- "Download Excel for CA" shows only on Summary and Donations, where it applies.
+
 ## 2.1.1 (29 December 2026)
 
 - If a Razorpay or Danamojo report is missing a column the app relies on, the file is held and the missing columns are named, with a choice to add it anyway.

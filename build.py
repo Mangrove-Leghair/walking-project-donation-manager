@@ -26,7 +26,7 @@ def source(name):
 
 
 def build(cloud):
-    script = source("app.js").replace("/*EXTRA*/", source("extra.js") + source("crm.js") + source("cloud.js"))
+    script = source("app.js").replace("/*EXTRA*/", source("extra.js") + source("crm.js") + source("lists.js") + source("cloud.js"))
     for weight in "47":  # fonts used in the PDF receipts
         script = script.replace(f"@@PDF{weight}@@", base64.b64encode((A / f"pdf{weight}00.ttf").read_bytes()).decode())
     script = script.replace("@@CLOUD@@", json.dumps(cloud).replace("<", "\\u003c"))
