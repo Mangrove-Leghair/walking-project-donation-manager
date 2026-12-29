@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.0.0 (29 December 2026)
+
+- Now a donor management tool: donor profiles with gifts, notes, tags, tasks and history, and combining duplicate donors.
+- Online version with a shared Supabase database: access by invitation, two-step sign-in, and admin, editor and view-only roles.
+- A record of who changed what.
+- Follow-up tracking for held-back donors: not emailed, waiting, no reply for 7 days, reply received, settled.
+- Email buttons open Gmail, with a choice of account. The computer's mail app is still available.
+- Receipt numbers are given out by the database online, so two people never issue the same one.
+- The offline version is still included.
+
 ## 1.1.0 (29 December 2026)
 
 - Direct donations: cash, cheque, bank transfer, UPI and in-kind gifts, by hand or from a sheet.

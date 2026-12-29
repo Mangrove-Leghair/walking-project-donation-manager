@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<!-- This app works offline. The next line stops the page from contacting any website, so donor data cannot leave this computer through it. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; form-action 'none'; base-uri 'none'">
+<!-- @@NOTE@@ -->
+<meta http-equiv="Content-Security-Policy" content="@@CONNECT@@default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; form-action 'none'; base-uri 'none'">
 <meta name="version" content="@@VERSION@@">
-<title>Walking Project donation reports</title>
+<title>Walking Project donor management</title>
 <link rel="icon" href="@@FEETY@@">
 <style>
 @font-face{font-family:"Open Sans";font-weight:300 800;src:url(@@FONT@@) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2212}
@@ -37,8 +37,12 @@ h1{margin:0;font-size:19px;font-weight:700;line-height:1.05;text-transform:upper
 #tabs button:hover{color:#fff}#tabs button[aria-selected=true]{color:#fff;font-weight:800;border-bottom-color:var(--accent)}#tabs button:focus-visible{outline-offset:-4px}
 #tabs i{font-style:normal;font-size:12px;font-weight:800;background:var(--accent);color:var(--ink);border-radius:99px;padding:1px 7px}#tabs i.g{background:#3a414d;color:#fff}
 #add{flex:none;background:#ffffff1a;color:#fff;border-color:#ffffff33;border-radius:99px}#add:hover{background:#ffffff33}
+#who{flex:none;width:40px;min-height:40px;padding:0;border-radius:50%;background:var(--accent);border:0;color:var(--ink);font-weight:800}#sync{font-size:12px;color:#c9cdd3;flex:none;max-width:120px;line-height:1.3;text-align:right}#sync.warnb{color:#fca5a5;font-weight:700}#gate{display:grid;place-items:center;padding:clamp(20px,6vh,64px) 16px}#gate form{display:grid;gap:14px}
+.cloud .loc,body:not(.cloud) .cld,.viewer .ed,.viewer [data-okc],.viewer [data-e],.viewer [data-m],.viewer [data-d]:not(.who),.viewer [data-mail],.viewer [data-rep],.viewer [data-copy],.viewer #madd,.viewer #msheet,.viewer #fmark,.viewer [data-unfile],.viewer #tplsave,.viewer #tplreset{display:none!important}.viewer [data-task],.viewer [data-btag]{pointer-events:none}
+.who{padding:0;min-height:0;text-decoration:none;font-weight:700;text-align:left}.who:hover{text-decoration:underline}.tag{display:inline-block;font-size:12px;font-weight:700;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:1px 9px;margin:1px 4px 1px 0}.tag.hot{background:#fff8d6;border-color:#e6b800}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:14px}.item{border-top:1px solid var(--line);padding:9px 0;margin-top:9px}.item+.item{margin-top:0}.item .lnk{min-height:0;padding:0 2px}
+.facts{margin:6px 0 0}.facts div{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding:8px 0}.facts dt{color:var(--mut);flex:none}.facts dd{margin:0;font-weight:600;text-align:right;overflow-wrap:anywhere}#sync:empty{display:none}@media(max-width:560px){#sync:not(.warnb){display:none}#add{padding:6px 11px;font-size:13px}#who{width:36px;min-height:36px}header{gap:0 8px}h1{font-size:16px}h1 span{font-size:11px}.brand{gap:9px}}
 #file{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}#file:focus-visible~header #add,#file:focus-visible~#drop .btn{outline:3px solid var(--accent);outline-offset:2px}
-@media(max-width:1080px){header{flex-wrap:wrap;gap:0 12px;padding-top:12px;justify-content:space-between}#tabs{order:3;flex:1 0 100%}}
+@media(max-width:1290px){header{flex-wrap:wrap;gap:0 12px;padding-top:12px;justify-content:space-between}#tabs{order:3;flex:1 0 100%}}
 
 #drop{display:grid;place-items:center;padding:clamp(20px,6vh,64px) 16px}
 .wel{width:min(460px,100%);background:#fff;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 16px 40px #14181f1f}
@@ -67,15 +71,16 @@ dialog{border:0;background:#fff;color:var(--ink);border-radius:22px;padding:22px
 </head>
 <body>
 <input type="file" id="file" accept=".csv,.wpbackup,text/csv" multiple aria-label="Choose CSV files">
-<header><div class="brand"><img src="@@FEETY@@" alt=""><h1>Walking Project<span>Donation reports</span></h1></div>
-<div id="tabs" role="tablist" aria-label="Sections"></div><label class="btn" id="add" for="file" hidden>Add files</label></header>
+<header><div class="brand"><img src="@@FEETY@@" alt=""><h1>Walking Project<span>Donor management</span></h1></div>
+<div id="tabs" role="tablist" aria-label="Sections"></div><span id="sync" role="status"></span><label class="btn" id="add" for="file" hidden>Add files</label><button id="who" hidden aria-label="Your account"></button></header>
+<section id="gate" hidden><div class="wel"><div class="y"><img src="@@LOGO@@" alt="Walking Project"><h2>Donor management</h2></div><div class="w" id="gatein"></div></div></section>
 
-<section id="drop"><div class="wel"><div class="y"><img src="@@LOGO@@" alt="Walking Project"><h2>One donation report from Razorpay and Danamojo</h2></div>
+<section id="drop" @@DROPHIDE@@><div class="wel"><div class="y"><img src="@@LOGO@@" alt="Walking Project"><h2>Your donors and donations in one place</h2></div>
 <div class="w"><div class="s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/></svg><div><h3>Add both CSV files</h3><p>The Razorpay payments report and the Danamojo donation details. The app can tell which is which.</p></div></div>
 <div class="s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 11h16M8 3v4M16 3v4"/></svg><div><h3>Pick a period</h3><p>Month, quarter, tax year or your own dates.</p></div></div>
 <div class="s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg><div><h3>Download for your CA</h3><p>An Excel report, the Form 113 or 10BD donor list, and receipts.</p></div></div>
-<label class="btn dark" for="file">Choose CSV files</label><button class="lnk" id="demo">Try it with sample data</button>
-<p class="sm mut">Your files are read in this browser and are not sent anywhere. To carry on from a backup, choose the .wpbackup file.</p><p class="sm mut">Version @@VERSION@@</p></div></div></section>
+<label class="btn dark" for="file">Choose CSV files</label><button class="lnk loc" id="demo">Try it with sample data</button>
+<p class="sm mut"><span class="loc">Your files are read in this browser and are not sent anywhere.</span><span class="cld">Donor records are saved to your team’s private database.</span> To bring in a backup, choose the .wpbackup file.</p><p class="sm mut">Version @@VERSION@@</p></div></div></section>
 
 <main id="app" hidden>
 <div class="row sp" id="per"><div class="row"><select id="ty" aria-label="Tax year"></select><div class="seg" id="kind"></div></div>
@@ -89,7 +94,7 @@ dialog{border:0;background:#fff;color:var(--ink);border-radius:22px;padding:22px
 <label class="row sm" style="margin-top:12px"><input type="checkbox" id="round">Round amounts to whole rupees</label></div>
 <div id="search" class="row" hidden><input id="q" type="search" placeholder="Search name, PAN, email or receipt" aria-label="Search"><span class="mut sm" id="qn"></span></div>
 <div id="body"></div>
-<div id="foot" class="card row sp"><div><p class="sm" id="files"></p><p class="sm mut" id="cover"></p><p class="sm mut">App version @@VERSION@@</p><label class="row sm" style="margin-top:8px;flex-wrap:nowrap"><input type="checkbox" id="keep">Remember donations and corrections in this browser. Leave off on a shared computer.</label></div><div class="row"><button id="backup">Save a backup</button><button id="clear">Clear data</button></div></div>
+<div id="foot" class="card row sp"><div><p class="sm" id="files"></p><p class="sm mut" id="cover"></p><p class="sm mut">App version @@VERSION@@</p><label class="row sm loc" style="margin-top:8px;flex-wrap:nowrap"><input type="checkbox" id="keep">Remember donations and corrections in this browser. Leave off on a shared computer.</label></div><div class="row"><button id="backup">Save a backup</button><button id="clear" class="loc">Clear data</button></div></div>
 </main>
 <div id="msg" role="status" hidden><span id="msgt"></span><button id="undo">Undo</button></div>
 
