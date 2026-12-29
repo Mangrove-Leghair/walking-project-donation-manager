@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.1 (29 December 2026)
+
+- If a Razorpay or Danamojo report is missing a column the app relies on, the file is held and the missing columns are named, with a choice to add it anyway.
+- A warning when no donation in a report has a PAN, name or address, which can mean the donation form has changed.
+- Access screen: "Email instructions" now shows for everyone who has not signed in yet.
+
 ## 2.1.0 (29 December 2026)
 
 - Two-step sign-in can use a code sent by email. An authenticator app still works.

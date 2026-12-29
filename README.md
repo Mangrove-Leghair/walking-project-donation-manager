@@ -13,6 +13,7 @@ Donors, donations, follow-ups and tax reports in one place, from Razorpay, Danam
 - **Donors:** a profile for each person with gifts, notes, tags, tasks and history. Combine duplicates.
 - **Held back:** donations with a problem (missing address, invalid PAN, donor may be abroad) stay out of reports. Email the donor from Gmail and track who has replied.
 - **Report bar:** how far the Razorpay and Danamojo reports go, and when to add a new one. It asks after 7 days without a new report, or when the newest donation is over a month old. New files add to what is there, and rows already there are refreshed.
+- **Column check:** a report with missing columns is held, not quietly read as blanks.
 - **Tasks:** what needs doing, by whom and by when.
 - **Reports:** by month, quarter, tax year or custom dates, as Excel or CSV.
 - **Form 113** (Form 10BD up to 31 March 2026), with a filing record so nothing is reported twice.
@@ -32,7 +33,7 @@ Donors, donations, follow-ups and tax reports in one place, from Razorpay, Danam
 
 The publishable key is meant to be public: the database rules decide what each person can see. **Never put a secret key, SMTP key or the database password in this repository.** The build refuses secret keys.
 
-Upgrading from 2.0.0: run `supabase-updates/2.1.0-email-codes.sql`, then do steps 3 to 6.
+Upgrading: run the files in `supabase-updates/` that are newer than your version, then do steps 3 to 6 if you are coming from 2.0.0.
 
 ### People
 
