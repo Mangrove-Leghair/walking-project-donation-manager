@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.2.1 (29 December 2026)
+
+- Clearer note under the summary about whether the period is finished and the reports are up to date.
+
 ## 2.2.0 (29 December 2026)
 
 - Every list has search, filters, sorting and a running total: donors, donations, held back, left-out payments, tasks, Form 113 rows, receipts, bank, monthly donors, a donor's own gifts, history and access.
