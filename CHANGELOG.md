@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.1.0 (29 December 2026)
+
+- Two-step sign-in can use a code sent by email. An authenticator app still works.
+- "First time here, or forgot your password?" on the sign-in screen, so people set and reset their own passwords.
+- Access screen for admins: give, change and remove access without opening Supabase.
+- A bar at the top shows how far the Razorpay and Danamojo reports go, month by month, and when to add a new one.
+- The online version asks for files only while the database is empty.
+- Fixed an error when opening the account screen before the records had loaded.
+
 ## 2.0.0 (29 December 2026)
 
 - Now a donor management tool: donor profiles with gifts, notes, tags, tasks and history, and combining duplicate donors.

@@ -15,6 +15,12 @@ const kd=k=>{for(const d of Object.values(M.D))if(d.k===k||d.keys.has(k))return 
 const chipsOf=d=>`${(G('tag',d)||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}`;
 const allGood=d=>d.rows.map(r=>M.R[r.id]).filter(r=>r&&r.good&&r.don>0);
 
+/* The strip at the top: how far each platform's reports reach, month by month, and whether a new one is due */
+function drawFed(){const box=$('fed');box.hidden=!S.rows.length||(!!CLOUD&&!me);if(box.hidden)return;const now=today(),y=ty(now),cur=(+now.slice(5,7)+8)%12;
+box.innerHTML='<div class="in">'+['R','D'].map(s=>{const D=S.rows.filter(r=>r.src===s).map(r=>r.date).sort(),last=D.at(-1),added=S.fed?.[s],have=new Set(D.map(d=>d.slice(0,7)));
+const age=added?gap(added,now):last?gap(last,now):null,due=age===null||age>7||!last||gap(last,now)>31;
+const seg=MON.slice(0,cur+1).map((m,i)=>{const k=`${y+(i>8?1:0)}-${pad((i+3)%12+1)}`,len=i===cur?+now.slice(8):new Date(+k.slice(0,4),+k.slice(5),0).getDate(),to=!have.has(k)?0:last.slice(0,7)===k?Math.min(100,+last.slice(8)/len*100):100;return`<i title="${m} ${k.slice(0,4)}: ${have.has(k)?(to<100?'up to '+nice(last):'has entries'):'no entries'}"><b style="width:${to}%"></b><u>${m}</u></i>`}).join('');
+return`<div class="fd"><div class="ft"><span><b>${SRC[s]} report</b> ${last?`up to <b>${nice(last)}</b>`:'<b class="warn">not added yet</b>'}</span><span class="${due?'warn':'mut'}">${added?(age?`Added ${age} day${age>1?'s':''} ago`:'Added today'):last?`${age} day${age===1?'':'s'} ago`:''}${due?`${last?'. ':''}Time to add a new one`:''}</span></div><div class="fs">${seg}</div></div>`}).join('')+'</div>'}
 function donorsTab(){const q=$('q').value.toLowerCase(),f=ui.df||'all',mon=new Set(monthly().filter(m=>m.s==='Active').map(m=>m.d.k)),[a,b]=range(),now=today();
 const L=Object.values(M.D).map(d=>{const g=allGood(d).sort((x,y)=>x.date<y.date?-1:1);return{d,g,sum:g.reduce((t,r)=>t+r.don,0),last:g.at(-1)?.date,held:g.some(r=>r.hold.length)}}).filter(x=>x.g.length);
 const F={all:['All',()=>1],per:['Gave in this period',x=>x.g.some(r=>r.date>=a&&r.date<=b)],mon:['Active monthly',x=>mon.has(x.d.k)],lap:['No gift for 6 months',x=>gap(x.last,now)>182],held:['Held back',x=>x.held]};

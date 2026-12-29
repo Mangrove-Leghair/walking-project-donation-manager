@@ -5,13 +5,14 @@ Donors, donations, follow-ups and tax reports in one place, from Razorpay, Danam
 | | Online (`index.html`) | Offline (`Walking Project Donation Reports.html`) |
 |---|---|---|
 | Where records are kept | A private Supabase database | Only in the browser, or in a locked backup file |
-| Who can use it | Invited people, with a password and a 6-digit code | Anyone with the file |
+| Who can use it | Invited people, with a password and a 6-digit code from email or an authenticator app | Anyone with the file |
 | Good for | A team, and a CA with view-only access | One person, or working without internet |
 
 ## What it does
 
 - **Donors:** a profile for each person with gifts, notes, tags, tasks and history. Combine duplicates.
 - **Held back:** donations with a problem (missing address, invalid PAN, donor may be abroad) stay out of reports. Email the donor from Gmail and track who has replied.
+- **Report bar:** how far the Razorpay and Danamojo reports go, and when to add a new one. It asks after 7 days without a new report, or when the newest donation is over a month old. New files add to what is there, and rows already there are refreshed.
 - **Tasks:** what needs doing, by whom and by when.
 - **Reports:** by month, quarter, tax year or custom dates, as Excel or CSV.
 - **Form 113** (Form 10BD up to 31 March 2026), with a filing record so nothing is reported twice.
@@ -20,23 +21,30 @@ Donors, donations, follow-ups and tax reports in one place, from Razorpay, Danam
 ## Setting up the online version
 
 1. Create a **new** Supabase project, only for this. Choose the Mumbai region.
-2. Open `supabase-setup.sql`, change `you@example.org` near the end to your email, and run it in the SQL Editor.
-3. Authentication > Sign In / Providers: turn **off** "Allow new users to sign up".
-4. Authentication > Users > Add user: create your sign-in with the same email. Tick "Auto Confirm User".
-5. Put the project URL and the **publishable** key in `config.json`, then run `python3 build.py`. This makes `index.html`.
-6. Publish `index.html` with GitHub Pages.
+2. Open `supabase-setup.sql`, change `you@example.org` near the end to your email, and run it in the SQL Editor. Then run each file in `supabase-updates/`, in order.
+3. Edge Functions: create a function named `people` from `supabase-functions/people/index.ts`, with "Verify JWT" off. The function checks the caller itself, and only lets in an admin who has passed both sign-in steps.
+4. Authentication > Sign In / Providers: turn **off** "Allow new users to sign up". Under Email, set "Email OTP expiration" to 600 seconds.
+5. Authentication > Emails > SMTP Settings: add your own email sender, such as Brevo. Without it, Supabase only emails members of your Supabase organisation, and only a few times an hour.
+6. Authentication > Emails > Templates > Magic link or OTP: paste `email-templates/magic-link-or-otp.html`.
+7. Authentication > Users > Add user: create your own sign-in with the same email as step 2. Tick "Auto Confirm User". Everyone else is added from the app.
+8. Put the project URL and the **publishable** key in `config.json`, then run `python3 build.py`. This makes `index.html`.
+9. Publish `index.html` with GitHub Pages.
 
-The publishable key is meant to be public: the database rules decide what each person can see. **Never put a secret key or the database password in this repository.** The build refuses secret keys.
+The publishable key is meant to be public: the database rules decide what each person can see. **Never put a secret key, SMTP key or the database password in this repository.** The build refuses secret keys.
+
+Upgrading from 2.0.0: run `supabase-updates/2.1.0-email-codes.sql`, then do steps 3 to 6.
 
 ### People
 
-Admins add people from the round account button: enter an email and role, then create the sign-in in Supabase (step 4).
+Admins use the **Access** screen to give someone access, change their role or remove them. "Email instructions" opens an email that tells them how to start.
 
 - **Admin:** everything, and who has access
 - **Editor:** add and change
 - **View only:** look and download, for the CA
 
-If someone loses their phone, or forgets their password, delete their user in Supabase and add it again with the same email. Their role is kept.
+People set their own password with "First time here, or forgot your password?". Someone who loses their authenticator app can choose "Email me a code instead".
+
+An emailed code is only as safe as the inbox it goes to: anyone who can read that inbox can also reset the password. Use personal inboxes, not shared ones, or use an authenticator app.
 
 ### Deleting a donor for good
 
