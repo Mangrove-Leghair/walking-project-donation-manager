@@ -22,6 +22,7 @@ for weight in "47":  # fonts used in the PDF receipts
     script = script.replace(f"@@PDF{weight}@@", base64.b64encode((A / f"pdf{weight}00.ttf").read_bytes()).decode())
 
 parts = {
+    "VERSION": (ROOT / "VERSION").read_text().strip(),
     "FEETY": data("icon.png", "image/png"),
     "LOGO": data("logo.png", "image/png"),
     "FONT": data("open-sans.woff2", "font/woff2"),
@@ -34,4 +35,4 @@ for key, value in parts.items():
     page = page.replace(f"@@{key}@@", value)
 out = ROOT / "Walking Project Donation Reports.html"
 out.write_text(page, encoding="utf-8")
-print(f"Wrote {out.name}")
+print(f"Wrote {out.name}, version {parts['VERSION']}")

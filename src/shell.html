@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- This app works offline. The next line stops the page from contacting any website, so donor data cannot leave this computer through it. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; form-action 'none'; base-uri 'none'">
+<meta name="version" content="@@VERSION@@">
 <title>Walking Project donation reports</title>
 <link rel="icon" href="@@FEETY@@">
 <style>
@@ -74,7 +75,7 @@ dialog{border:0;background:#fff;color:var(--ink);border-radius:22px;padding:22px
 <div class="s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 11h16M8 3v4M16 3v4"/></svg><div><h3>Pick a period</h3><p>Month, quarter, tax year or your own dates.</p></div></div>
 <div class="s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg><div><h3>Download for your CA</h3><p>An Excel report, the Form 113 or 10BD donor list, and receipts.</p></div></div>
 <label class="btn dark" for="file">Choose CSV files</label><button class="lnk" id="demo">Try it with sample data</button>
-<p class="sm mut">Your files are read in this browser and are not sent anywhere. To carry on from a backup, choose the .wpbackup file.</p></div></div></section>
+<p class="sm mut">Your files are read in this browser and are not sent anywhere. To carry on from a backup, choose the .wpbackup file.</p><p class="sm mut">Version @@VERSION@@</p></div></div></section>
 
 <main id="app" hidden>
 <div class="row sp" id="per"><div class="row"><select id="ty" aria-label="Tax year"></select><div class="seg" id="kind"></div></div>
@@ -88,7 +89,7 @@ dialog{border:0;background:#fff;color:var(--ink);border-radius:22px;padding:22px
 <label class="row sm" style="margin-top:12px"><input type="checkbox" id="round">Round amounts to whole rupees</label></div>
 <div id="search" class="row" hidden><input id="q" type="search" placeholder="Search name, PAN, email or receipt" aria-label="Search"><span class="mut sm" id="qn"></span></div>
 <div id="body"></div>
-<div id="foot" class="card row sp"><div><p class="sm" id="files"></p><p class="sm mut" id="cover"></p><label class="row sm" style="margin-top:8px;flex-wrap:nowrap"><input type="checkbox" id="keep">Remember donations and corrections in this browser. Leave off on a shared computer.</label></div><div class="row"><button id="backup">Save a backup</button><button id="clear">Clear data</button></div></div>
+<div id="foot" class="card row sp"><div><p class="sm" id="files"></p><p class="sm mut" id="cover"></p><p class="sm mut">App version @@VERSION@@</p><label class="row sm" style="margin-top:8px;flex-wrap:nowrap"><input type="checkbox" id="keep">Remember donations and corrections in this browser. Leave off on a shared computer.</label></div><div class="row"><button id="backup">Save a backup</button><button id="clear">Clear data</button></div></div>
 </main>
 <div id="msg" role="status" hidden><span id="msgt"></span><button id="undo">Undo</button></div>
 

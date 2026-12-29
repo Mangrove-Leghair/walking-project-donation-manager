@@ -26,6 +26,6 @@ Never commit exports or reports: they contain PANs and addresses. `.gitignore` b
 
 ## Changing the app
 
-Edit `src/app.js` or `src/extra.js` (logic) or `src/shell.html` (page and styles), then run `python3 build.py` to rebuild the HTML file.
+Edit `src/app.js` or `src/extra.js` (logic) or `src/shell.html` (page and styles), then run `python3 build.py` to rebuild the HTML file. For a new release, change the number in `VERSION` and add a note to `CHANGELOG.md` first.
 
 Includes [ExcelJS](https://github.com/exceljs/exceljs) 4.4.0 (MIT), [jsPDF](https://github.com/parallax/jsPDF) 4.2.1 (MIT) and [Open Sans](https://fonts.google.com/specimen/Open+Sans) (SIL Open Font License).
