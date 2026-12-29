@@ -1,0 +1,8 @@
+# Never commit donor data
+*.csv
+*.xlsx
+*.xls
+*.zip
+*.pdf
+.DS_Store
+__pycache__/
