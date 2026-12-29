@@ -10,14 +10,24 @@ def data(name, mime):
     return f"data:{mime};base64," + base64.b64encode((A / name).read_bytes()).decode()
 
 
-excel = (A / "exceljs.min.js").read_text(encoding="utf-8").replace("</script", "<\\/script")
+def library(name):
+    text = (A / name).read_text(encoding="utf-8").replace("</script", "<\\/script")
+    return re.sub(r"//# sourceMappingURL=.*", "", text)
+
+
+script = (SRC / "app.js").read_text(encoding="utf-8").replace(
+    "/*EXTRA*/", (SRC / "extra.js").read_text(encoding="utf-8")
+)
+for weight in "47":  # fonts used in the PDF receipts
+    script = script.replace(f"@@PDF{weight}@@", base64.b64encode((A / f"pdf{weight}00.ttf").read_bytes()).decode())
+
 parts = {
     "FEETY": data("icon.png", "image/png"),
     "LOGO": data("logo.png", "image/png"),
     "FONT": data("open-sans.woff2", "font/woff2"),
-    "RUPEE": data("rupee.woff2", "font/woff2"),
-    "SCRIPT": (SRC / "app.js").read_text(encoding="utf-8"),
-    "EXCELJS": re.sub(r"//# sourceMappingURL=.*", "", excel),
+    "SCRIPT": script,
+    "JSPDF": library("jspdf.umd.min.js"),
+    "EXCELJS": library("exceljs.min.js"),
 }
 page = (SRC / "shell.html").read_text(encoding="utf-8")
 for key, value in parts.items():

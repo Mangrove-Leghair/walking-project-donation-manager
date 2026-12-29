@@ -8,7 +8,6 @@
 <title>Walking Project donation reports</title>
 <link rel="icon" href="@@FEETY@@">
 <style>
-@font-face{font-family:"Open Sans";font-weight:300 800;src:url(@@RUPEE@@) format("woff2");unicode-range:U+20B9}
 @font-face{font-family:"Open Sans";font-weight:300 800;src:url(@@FONT@@) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2212}
 :root{color-scheme:light;--accent:#fdc700;--accentH:#e5b400;--soft:#fff8d6;--ink:#14181f;--slate:#374151;--mut:#5f6774;--bg:#f6f7f9;--line:#e5e7eb;--bad:#b91c1c}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -29,16 +28,16 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}tr.t td,tr.q td{font-weight:800}tr.q td{background:var(--soft)}tr.q td:first-child,tr.t td:first-child{padding-left:0}td .lnk{margin-block:-8px}
 @media(max-width:760px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 8.5em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--mut);font-weight:400}.stack td:empty{display:none}.stack tr.q td{padding-left:8.5em}.stack tr.q td:first-child,.stack tr.t td:first-child{padding-left:8.5em}td .lnk{margin-block:0;padding-left:0}}
 
-header{background:var(--ink);color:#fff;display:flex;align-items:center;gap:28px;min-height:64px;padding:0 max(16px,2vw)}
+header{background:var(--ink);color:#fff;display:flex;align-items:center;gap:24px;min-height:64px;padding:0 max(16px,2vw)}
 .brand{display:flex;align-items:center;gap:12px;flex:none}.brand img{width:36px;height:36px;border-radius:10px;display:block}
 h1{margin:0;font-size:19px;font-weight:700;line-height:1.05;text-transform:uppercase;letter-spacing:.02em}h1 span{display:block;font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.04em;margin-top:4px}
-#tabs{display:flex;gap:22px;align-self:stretch;flex:1;overflow-x:auto;scrollbar-width:none}
+#tabs{display:flex;gap:19px;align-self:stretch;flex:1;overflow-x:auto;scrollbar-width:none}
 #tabs button{border:0;border-radius:0;background:none;color:#c9cdd3;padding:3px 0 0;border-bottom:3px solid transparent;font-weight:600;white-space:nowrap;flex:none;min-height:46px;display:flex;align-items:center;gap:6px}
 #tabs button:hover{color:#fff}#tabs button[aria-selected=true]{color:#fff;font-weight:800;border-bottom-color:var(--accent)}#tabs button:focus-visible{outline-offset:-4px}
 #tabs i{font-style:normal;font-size:12px;font-weight:800;background:var(--accent);color:var(--ink);border-radius:99px;padding:1px 7px}#tabs i.g{background:#3a414d;color:#fff}
 #add{flex:none;background:#ffffff1a;color:#fff;border-color:#ffffff33;border-radius:99px}#add:hover{background:#ffffff33}
 #file{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}#file:focus-visible~header #add,#file:focus-visible~#drop .btn{outline:3px solid var(--accent);outline-offset:2px}
-@media(max-width:900px){header{flex-wrap:wrap;gap:0 12px;padding-top:12px;justify-content:space-between}#tabs{order:3;flex:1 0 100%}}
+@media(max-width:1080px){header{flex-wrap:wrap;gap:0 12px;padding-top:12px;justify-content:space-between}#tabs{order:3;flex:1 0 100%}}
 
 #drop{display:grid;place-items:center;padding:clamp(20px,6vh,64px) 16px}
 .wel{width:min(460px,100%);background:#fff;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 16px 40px #14181f1f}
@@ -52,7 +51,7 @@ h1{margin:0;font-size:19px;font-weight:700;line-height:1.05;text-transform:upper
 #gross{font-size:clamp(32px,4vw,42px);font-weight:800;line-height:1.15;margin:2px 0 12px}#facts{margin:0}#facts div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:8px 0}#facts dt{color:var(--mut)}#facts dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
 #bars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;height:210px;margin-top:10px}
 #bars button{border:0;border-radius:0;padding:0;background:none;display:flex;flex-direction:column;justify-content:flex-end;font-size:12px;font-weight:600;text-align:center}
-#bars i{display:block;background:var(--accent)}#bars i.r{background:var(--ink);border-radius:5px 5px 0 0}#bars .off i{opacity:.2}#bars .v{margin-bottom:3px;white-space:nowrap}#bars .m{border-top:1px solid #9ca3af;padding-top:5px}
+#bars i{display:block;background:var(--accent)}#bars i.d{background:#9ca3af;border-radius:5px 5px 0 0}#bars i.d[style*=":0%"]+i.r{border-radius:5px 5px 0 0}#bars i.r{background:var(--ink)}#bars .off i{opacity:.2}#bars .v{margin-bottom:3px;white-space:nowrap}#bars .m{border-top:1px solid #9ca3af;padding-top:5px}
 .key{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--accent);margin-right:6px;vertical-align:-1px}.key.r{background:var(--ink)}
 @media(max-width:820px){#over{grid-template-columns:minmax(0,1fr)}}@media(max-width:560px){#bars{gap:3px;height:180px}#bars .v{display:none}#bars button{font-size:11px}}
 #held{background:#fff8d6;border:1px solid #e6b800;border-radius:16px;padding:10px 12px 10px 20px;font-weight:600}details summary{cursor:pointer}a.btn{text-decoration:none;color:var(--ink)}td .btn,td .row button{min-height:38px;padding:5px 13px}
@@ -66,16 +65,16 @@ dialog{border:0;background:#fff;color:var(--ink);border-radius:22px;padding:22px
 </style>
 </head>
 <body>
-<input type="file" id="file" accept=".csv,text/csv" multiple aria-label="Choose CSV files">
+<input type="file" id="file" accept=".csv,.wpbackup,text/csv" multiple aria-label="Choose CSV files">
 <header><div class="brand"><img src="@@FEETY@@" alt=""><h1>Walking Project<span>Donation reports</span></h1></div>
 <div id="tabs" role="tablist" aria-label="Sections"></div><label class="btn" id="add" for="file" hidden>Add files</label></header>
 
 <section id="drop"><div class="wel"><div class="y"><img src="@@LOGO@@" alt="Walking Project"><h2>One donation report from Razorpay and Danamojo</h2></div>
 <div class="w"><div class="s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/></svg><div><h3>Add both CSV files</h3><p>The Razorpay payments report and the Danamojo donation details. The app can tell which is which.</p></div></div>
 <div class="s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 11h16M8 3v4M16 3v4"/></svg><div><h3>Pick a period</h3><p>Month, quarter, tax year or your own dates.</p></div></div>
-<div class="s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg><div><h3>Download for your CA</h3><p>An Excel report, plus the Form 113 or 10BD donor list.</p></div></div>
+<div class="s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5M4 20h16"/></svg><div><h3>Download for your CA</h3><p>An Excel report, the Form 113 or 10BD donor list, and receipts.</p></div></div>
 <label class="btn dark" for="file">Choose CSV files</label><button class="lnk" id="demo">Try it with sample data</button>
-<p class="sm mut">Works without internet. Your files stay on this computer.</p></div></div></section>
+<p class="sm mut">Your files are read in this browser and are not sent anywhere. To carry on from a backup, choose the .wpbackup file.</p></div></div></section>
 
 <main id="app" hidden>
 <div class="row sp" id="per"><div class="row"><select id="ty" aria-label="Tax year"></select><div class="seg" id="kind"></div></div>
@@ -83,13 +82,13 @@ dialog{border:0;background:#fff;color:var(--ink);border-radius:22px;padding:22px
 <div class="seg" id="subs"></div><div class="row" id="cust" hidden><label>From <input type="date" id="from"></label><label>To <input type="date" id="to"></label></div>
 <div id="held" class="row sp" hidden><span id="heldt"></span><button id="heldgo">See who and why</button></div>
 <div id="over"><div class="card"><div id="plabel" class="sm mut"></div><div id="gross"></div><dl id="facts"></dl></div>
-<div class="card"><div class="row sp"><h2>Received each month</h2><div class="row sm" style="gap:14px"><span><i class="key"></i>Danamojo</span><span><i class="key r"></i>Razorpay</span></div></div><div id="bars"></div></div></div>
+<div class="card"><div class="row sp"><h2>Received each month</h2><div class="row sm" style="gap:14px"><span><i class="key"></i>Danamojo</span><span><i class="key r"></i>Razorpay</span><span id="keym" hidden><i class="key" style="background:#9ca3af"></i>Direct</span></div></div><div id="bars"></div></div></div>
 <div id="orgbox" class="card" hidden><h2 id="ftitle"></h2><p id="fintro" class="note mut"></p>
-<div class="fields" style="margin-top:14px"><label>Organisation name<input id="org-name"></label><label>Organisation PAN<input id="org-pan" maxlength="10"></label><label>Unique Registration Number<input id="org-urn"></label><label>URN issue date<input type="date" id="org-urndate"></label><label>Donation type<select id="dtype"></select></label><label>Donations from<select id="src"><option value="">Razorpay and Danamojo</option><option value="R">Razorpay only</option><option value="D">Danamojo only</option></select></label></div>
+<div class="fields" style="margin-top:14px"><label>Organisation name<input id="org-name"></label><label>Organisation PAN<input id="org-pan" maxlength="10"></label><label>Unique Registration Number<input id="org-urn"></label><label>URN issue date<input type="date" id="org-urndate"></label><label>Donation type<select id="dtype"></select></label><label>Donations from<select id="src"><option value="">All sources</option><option value="R">Razorpay only</option><option value="D">Danamojo only</option><option value="M">Direct only</option></select></label></div>
 <label class="row sm" style="margin-top:12px"><input type="checkbox" id="round">Round amounts to whole rupees</label></div>
 <div id="search" class="row" hidden><input id="q" type="search" placeholder="Search name, PAN, email or receipt" aria-label="Search"><span class="mut sm" id="qn"></span></div>
 <div id="body"></div>
-<div id="foot" class="card row sp"><div><p class="sm" id="files"></p><p class="sm mut" id="cover"></p><label class="row sm" style="margin-top:8px;flex-wrap:nowrap"><input type="checkbox" id="keep">Remember donations and corrections in this browser. Leave off on a shared computer.</label></div><button id="clear">Clear data</button></div>
+<div id="foot" class="card row sp"><div><p class="sm" id="files"></p><p class="sm mut" id="cover"></p><label class="row sm" style="margin-top:8px;flex-wrap:nowrap"><input type="checkbox" id="keep">Remember donations and corrections in this browser. Leave off on a shared computer.</label></div><div class="row"><button id="backup">Save a backup</button><button id="clear">Clear data</button></div></div>
 </main>
 <div id="msg" role="status" hidden><span id="msgt"></span><button id="undo">Undo</button></div>
 
@@ -99,8 +98,17 @@ dialog{border:0;background:#fff;color:var(--ink);border-radius:22px;padding:22px
 <label class="f">Address with PIN code<textarea id="d-addr" maxlength="400"></textarea></label>
 <div id="drow" style="display:grid;gap:12px;border-top:1px solid var(--line);padding-top:14px"><b id="drowt"></b><label class="f">Donation type<select id="d-type"></select></label><label class="f">Leave out of the report? Give a reason (blank keeps it in)<input id="d-ex" placeholder="For example: walk ticket, not a donation"></label></div>
 <div class="row"><button class="pri" value="save">Save</button><button value="cancel" formnovalidate>Cancel</button></div></form></dialog>
+<dialog id="man" aria-labelledby="mt"><form id="manf"><h2 id="mt"></h2>
+<div class="fields"><label>Date received<input type="date" id="m-date" required></label><label>Amount in rupees<input id="m-amt" type="number" min="0.01" step="0.01" inputmode="decimal" required></label><label>Method<select id="m-how"></select></label><label>Donation type<select id="m-type"></select></label></div>
+<label class="f" id="m-descl">What was given, and how it was valued<input id="m-desc" maxlength="150"></label><label class="f" id="m-trl">Cheque number, UTR or UPI reference<input id="m-tr" maxlength="60"></label>
+<label class="f">Donor’s full name, as on the PAN<input id="m-name" list="mlist" maxlength="277" required autocomplete="off"></label><datalist id="mlist"></datalist>
+<div class="fields"><label>PAN<input id="m-pan" maxlength="10"></label><label>Email<input id="m-email" type="email"></label><label>Phone<input id="m-phone"></label><label>Project<input id="m-proj"></label></div><label class="f">Address with PIN code<textarea id="m-addr" maxlength="400"></textarea></label>
+<div class="row"><button class="pri">Save</button><button type="button" id="mcancel">Cancel</button><button type="button" id="mdel" class="warn">Remove</button></div></form></dialog>
+<dialog id="pw" aria-labelledby="pwt"><form id="pwf"><h2 id="pwt"></h2><p id="pwx"></p><label class="f">Password<input type="password" id="pw1" required autocomplete="off"></label><label class="f" id="pw2l">Password again<input type="password" id="pw2" autocomplete="off"></label><p id="pwe" class="warn" role="alert"></p><div class="row"><button class="pri">Continue</button><button type="button" id="pwc">Cancel</button></div></form></dialog>
 @@SCRIPT@@
 <!-- ExcelJS 4.4.0, MIT licence, https://github.com/exceljs/exceljs. Kept inside this file so Excel export works offline. -->
 <script>@@EXCELJS@@</script>
+<!-- jsPDF 4.2.1, MIT licence, https://github.com/parallax/jsPDF. Makes the receipts. -->
+<script>@@JSPDF@@</script>
 </body>
 </html>

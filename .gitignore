@@ -6,3 +6,5 @@
 *.pdf
 .DS_Store
 __pycache__/
+*.wpbackup
+index.html
